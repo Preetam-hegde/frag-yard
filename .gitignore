@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+dist/
+art-source/
+vendor/
+scripts/setup-env.sh
+*.pem
+.env
+.env.*
+tasks/
+.claude/

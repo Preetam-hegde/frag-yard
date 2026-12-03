@@ -1,0 +1,80 @@
+{
+ "cell": [
+  32,
+  16
+ ],
+ "names": [
+  "health",
+  "grenades",
+  "shield",
+  "overdrive",
+  "scanner",
+  "emp",
+  "grenade",
+  "smg",
+  "shotgun",
+  "sniper",
+  "rocket",
+  "laser",
+  "flamer",
+  "disc"
+ ],
+ "size": {
+  "health": [
+   14,
+   10
+  ],
+  "grenades": [
+   13,
+   9
+  ],
+  "shield": [
+   12,
+   10
+  ],
+  "overdrive": [
+   9,
+   10
+  ],
+  "scanner": [
+   12,
+   10
+  ],
+  "emp": [
+   12,
+   10
+  ],
+  "grenade": [
+   7,
+   7
+  ],
+  "smg": [
+   15,
+   8
+  ],
+  "shotgun": [
+   24,
+   6
+  ],
+  "sniper": [
+   30,
+   9
+  ],
+  "rocket": [
+   25,
+   8
+  ],
+  "laser": [
+   25,
+   8
+  ],
+  "flamer": [
+   24,
+   8
+  ],
+  "disc": [
+   16,
+   8
+  ]
+ }
+}

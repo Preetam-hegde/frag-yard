@@ -1,0 +1,11 @@
+{
+  "name": "frag-yard",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test \"shared/test/*.test.ts\" \"server/test/*.test.ts\" \"client/test/*.test.ts\"",
+    "start": "node server/src/main.ts",
+    "assets": "python3 -I tools/build_character.py && python3 -I tools/build_maps.py"
+  }
+}

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0c10">
+  <meta name="description" content="Frag Yard is a side-view jetpack arena shooter. Battle bots or open a room and invite friends with a four-letter code.">
+  <title>Frag Yard</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="/assets/fonts/racing-sans-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m8 4 10 8-10 8z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7v-4h11V9H10z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 4h18v13H11l-6 4v-4H3z"/></symbol>
+    <symbol id="i-scores" viewBox="0 0 24 24"><path d="M3 11h5v10H3zM9.5 4h5v17h-5zM16 14h5v7h-5z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h2v11H5V10zm3 0h4V8a2 2 0 0 0-4 0z"/></symbol>
+  </svg>
+  <main>
+    <section id="home" class="cab" aria-labelledby="title">
+      <header class="marquee big">
+        <div class="title"><h1 id="title"><span class="sr-only">Frag Yard</span>
+          <svg class="wordmark" viewBox="-1 -1 52 10" shape-rendering="crispEdges" aria-hidden="true"><g fill="#0c0c10" transform="translate(0 .9)"><rect x="-0.45" y="-0.45" width="1.9" height="1.9"/><rect x="0.55" y="-0.45" width="1.9" height="1.9"/><rect x="1.55" y="-0.45" width="1.9" height="1.9"/><rect x="2.55" y="-0.45" width="1.9" height="1.9"/><rect x="3.55" y="-0.45" width="1.9" height="1.9"/><rect x="-0.45" y="0.55" width="1.9" height="1.9"/><rect x="0.55" y="0.55" width="1.9" height="1.9"/><rect x="-0.45" y="1.55" width="1.9" height="1.9"/><rect x="0.55" y="1.55" width="1.9" height="1.9"/><rect x="-0.45" y="2.55" width="1.9" height="1.9"/><rect x="0.55" y="2.55" width="1.9" height="1.9"/><rect x="1.55" y="2.55" width="1.9" height="1.9"/><rect x="2.55" y="2.55" width="1.9" height="1.9"/><rect x="-0.45" y="3.55" width="1.9" height="1.9"/><rect x="0.55" y="3.55" width="1.9" height="1.9"/><rect x="-0.45" y="4.55" width="1.9" height="1.9"/><rect x="0.55" y="4.55" width="1.9" height="1.9"/><rect x="-0.45" y="5.55" width="1.9" height="1.9"/><rect x="0.55" y="5.55" width="1.9" height="1.9"/><rect x="5.55" y="-0.45" width="1.9" height="1.9"/><rect x="6.55" y="-0.45" width="1.9" height="1.9"/><rect x="7.55" y="-0.45" width="1.9" height="1.9"/><rect x="8.55" y="-0.45" width="1.9" height="1.9"/><rect x="5.55" y="0.55" width="1.9" height="1.9"/><rect x="6.55" y="0.55" width="1.9" height="1.9"/><rect x="8.55" y="0.55" width="1.9" height="1.9"/><rect x="9.55" y="0.55" width="1.9" height="1.9"/><rect x="5.55" y="1.55" width="1.9" height="1.9"/><rect x="6.55" y="1.55" width="1.9" height="1.9"/><rect x="8.55" y="1.55" width="1.9" height="1.9"/><rect x="9.55" y="1.55" width="1.9" height="1.9"/><rect x="5.55" y="2.55" width="1.9" height="1.9"/><rect x="6.55" y="2.55" width="1.9" height="1.9"/><rect x="7.55" y="2.55" width="1.9" height="1.9"/><rect x="8.55" y="2.55" width="1.9" height="1.9"/><rect x="5.55" y="3.55" width="1.9" height="1.9"/><rect x="6.55" y="3.55" width="1.9" height="1.9"/><rect x="7.55" y="3.55" width="1.9" height="1.9"/><rect x="5.55" y="4.55" width="1.9" height="1.9"/><rect x="6.55" y="4.55" width="1.9" height="1.9"/><rect x="8.55" y="4.55" width="1.9" height="1.9"/><rect x="5.55" y="5.55" width="1.9" height="1.9"/><rect x="6.55" y="5.55" width="1.9" height="1.9"/><rect x="8.55" y="5.55" width="1.9" height="1.9"/><rect x="9.55" y="5.55" width="1.9" height="1.9"/><rect x="12.55" y="-0.45" width="1.9" height="1.9"/><rect x="13.55" y="-0.45" width="1.9" height="1.9"/><rect x="14.55" y="-0.45" width="1.9" height="1.9"/><rect x="11.55" y="0.55" width="1.9" height="1.9"/><rect x="12.55" y="0.55" width="1.9" height="1.9"/><rect x="14.55" y="0.55" width="1.9" height="1.9"/><rect x="15.55" y="0.55" width="1.9" height="1.9"/><rect x="11.55" y="1.55" width="1.9" height="1.9"/><rect x="12.55" y="1.55" width="1.9" height="1.9"/><rect x="14.55" y="1.55" width="1.9" height="1.9"/><rect x="15.55" y="1.55" width="1.9" height="1.9"/><rect x="11.55" y="2.55" width="1.9" height="1.9"/><rect x="12.55" y="2.55" width="1.9" height="1.9"/><rect x="13.55" y="2.55" width="1.9" height="1.9"/><rect x="14.55" y="2.55" width="1.9" height="1.9"/><rect x="15.55" y="2.55" width="1.9" height="1.9"/><rect x="11.55" y="3.55" width="1.9" height="1.9"/><rect x="12.55" y="3.55" width="1.9" height="1.9"/><rect x="14.55" y="3.55" width="1.9" height="1.9"/><rect x="15.55" y="3.55" width="1.9" height="1.9"/><rect x="11.55" y="4.55" width="1.9" height="1.9"/><rect x="12.55" y="4.55" width="1.9" height="1.9"/><rect x="14.55" y="4.55" width="1.9" height="1.9"/><rect x="15.55" y="4.55" width="1.9" height="1.9"/><rect x="11.55" y="5.55" width="1.9" height="1.9"/><rect x="12.55" y="5.55" width="1.9" height="1.9"/><rect x="14.55" y="5.55" width="1.9" height="1.9"/><rect x="15.55" y="5.55" width="1.9" height="1.9"/><rect x="18.55" y="-0.45" width="1.9" height="1.9"/><rect x="19.55" y="-0.45" width="1.9" height="1.9"/><rect x="20.55" y="-0.45" width="1.9" height="1.9"/><rect x="21.55" y="-0.45" width="1.9" height="1.9"/><rect x="17.55" y="0.55" width="1.9" height="1.9"/><rect x="18.55" y="0.55" width="1.9" height="1.9"/><rect x="17.55" y="1.55" width="1.9" height="1.9"/><rect x="18.55" y="1.55" width="1.9" height="1.9"/><rect x="17.55" y="2.55" width="1.9" height="1.9"/><rect x="18.55" y="2.55" width="1.9" height="1.9"/><rect x="20.55" y="2.55" width="1.9" height="1.9"/><rect x="21.55" y="2.55" width="1.9" height="1.9"/><rect x="17.55" y="3.55" width="1.9" height="1.9"/><rect x="18.55" y="3.55" width="1.9" height="1.9"/><rect x="21.55" y="3.55" width="1.9" height="1.9"/><rect x="17.55" y="4.55" width="1.9" height="1.9"/><rect x="18.55" y="4.55" width="1.9" height="1.9"/><rect x="20.55" y="4.55" width="1.9" height="1.9"/><rect x="21.55" y="4.55" width="1.9" height="1.9"/><rect x="18.55" y="5.55" width="1.9" height="1.9"/><rect x="19.55" y="5.55" width="1.9" height="1.9"/><rect x="20.55" y="5.55" width="1.9" height="1.9"/><rect x="21.55" y="5.55" width="1.9" height="1.9"/><rect x="26.55" y="-0.45" width="1.9" height="1.9"/><rect x="27.55" y="-0.45" width="1.9" height="1.9"/><rect x="29.55" y="-0.45" width="1.9" height="1.9"/><rect x="30.55" y="-0.45" width="1.9" height="1.9"/><rect x="26.55" y="0.55" width="1.9" height="1.9"/><rect x="27.55" y="0.55" width="1.9" height="1.9"/><rect x="29.55" y="0.55" width="1.9" height="1.9"/><rect x="30.55" y="0.55" width="1.9" height="1.9"/><rect x="26.55" y="1.55" width="1.9" height="1.9"/><rect x="27.55" y="1.55" width="1.9" height="1.9"/><rect x="29.55" y="1.55" width="1.9" height="1.9"/><rect x="30.55" y="1.55" width="1.9" height="1.9"/><rect x="27.55" y="2.55" width="1.9" height="1.9"/><rect x="28.55" y="2.55" width="1.9" height="1.9"/><rect x="29.55" y="2.55" width="1.9" height="1.9"/><rect x="28.55" y="3.55" width="1.9" height="1.9"/><rect x="28.55" y="4.55" width="1.9" height="1.9"/><rect x="28.55" y="5.55" width="1.9" height="1.9"/><rect x="33.55" y="-0.45" width="1.9" height="1.9"/><rect x="34.55" y="-0.45" width="1.9" height="1.9"/><rect x="35.55" y="-0.45" width="1.9" height="1.9"/><rect x="32.55" y="0.55" width="1.9" height="1.9"/><rect x="33.55" y="0.55" width="1.9" height="1.9"/><rect x="35.55" y="0.55" width="1.9" height="1.9"/><rect x="36.55" y="0.55" width="1.9" height="1.9"/><rect x="32.55" y="1.55" width="1.9" height="1.9"/><rect x="33.55" y="1.55" width="1.9" height="1.9"/><rect x="35.55" y="1.55" width="1.9" height="1.9"/><rect x="36.55" y="1.55" width="1.9" height="1.9"/><rect x="32.55" y="2.55" width="1.9" height="1.9"/><rect x="33.55" y="2.55" width="1.9" height="1.9"/><rect x="34.55" y="2.55" width="1.9" height="1.9"/><rect x="35.55" y="2.55" width="1.9" height="1.9"/><rect x="36.55" y="2.55" width="1.9" height="1.9"/><rect x="32.55" y="3.55" width="1.9" height="1.9"/><rect x="33.55" y="3.55" width="1.9" height="1.9"/><rect x="35.55" y="3.55" width="1.9" height="1.9"/><rect x="36.55" y="3.55" width="1.9" height="1.9"/><rect x="32.55" y="4.55" width="1.9" height="1.9"/><rect x="33.55" y="4.55" width="1.9" height="1.9"/><rect x="35.55" y="4.55" width="1.9" height="1.9"/><rect x="36.55" y="4.55" width="1.9" height="1.9"/><rect x="32.55" y="5.55" width="1.9" height="1.9"/><rect x="33.55" y="5.55" width="1.9" height="1.9"/><rect x="35.55" y="5.55" width="1.9" height="1.9"/><rect x="36.55" y="5.55" width="1.9" height="1.9"/><rect x="38.55" y="-0.45" width="1.9" height="1.9"/><rect x="39.55" y="-0.45" width="1.9" height="1.9"/><rect x="40.55" y="-0.45" width="1.9" height="1.9"/><rect x="41.55" y="-0.45" width="1.9" height="1.9"/><rect x="38.55" y="0.55" width="1.9" height="1.9"/><rect x="39.55" y="0.55" width="1.9" height="1.9"/><rect x="41.55" y="0.55" width="1.9" height="1.9"/><rect x="42.55" y="0.55" width="1.9" height="1.9"/><rect x="38.55" y="1.55" width="1.9" height="1.9"/><rect x="39.55" y="1.55" width="1.9" height="1.9"/><rect x="41.55" y="1.55" width="1.9" height="1.9"/><rect x="42.55" y="1.55" width="1.9" height="1.9"/><rect x="38.55" y="2.55" width="1.9" height="1.9"/><rect x="39.55" y="2.55" width="1.9" height="1.9"/><rect x="40.55" y="2.55" width="1.9" height="1.9"/><rect x="41.55" y="2.55" width="1.9" height="1.9"/><rect x="38.55" y="3.55" width="1.9" height="1.9"/><rect x="39.55" y="3.55" width="1.9" height="1.9"/><rect x="40.55" y="3.55" width="1.9" height="1.9"/><rect x="38.55" y="4.55" width="1.9" height="1.9"/><rect x="39.55" y="4.55" width="1.9" height="1.9"/><rect x="41.55" y="4.55" width="1.9" height="1.9"/><rect x="38.55" y="5.55" width="1.9" height="1.9"/><rect x="39.55" y="5.55" width="1.9" height="1.9"/><rect x="41.55" y="5.55" width="1.9" height="1.9"/><rect x="42.55" y="5.55" width="1.9" height="1.9"/><rect x="44.55" y="-0.45" width="1.9" height="1.9"/><rect x="45.55" y="-0.45" width="1.9" height="1.9"/><rect x="46.55" y="-0.45" width="1.9" height="1.9"/><rect x="47.55" y="-0.45" width="1.9" height="1.9"/><rect x="44.55" y="0.55" width="1.9" height="1.9"/><rect x="45.55" y="0.55" width="1.9" height="1.9"/><rect x="47.55" y="0.55" width="1.9" height="1.9"/><rect x="48.55" y="0.55" width="1.9" height="1.9"/><rect x="44.55" y="1.55" width="1.9" height="1.9"/><rect x="45.55" y="1.55" width="1.9" height="1.9"/><rect x="48.55" y="1.55" width="1.9" height="1.9"/><rect x="44.55" y="2.55" width="1.9" height="1.9"/><rect x="45.55" y="2.55" width="1.9" height="1.9"/><rect x="48.55" y="2.55" width="1.9" height="1.9"/><rect x="44.55" y="3.55" width="1.9" height="1.9"/><rect x="45.55" y="3.55" width="1.9" height="1.9"/><rect x="48.55" y="3.55" width="1.9" height="1.9"/><rect x="44.55" y="4.55" width="1.9" height="1.9"/><rect x="45.55" y="4.55" width="1.9" height="1.9"/><rect x="47.55" y="4.55" width="1.9" height="1.9"/><rect x="48.55" y="4.55" width="1.9" height="1.9"/><rect x="44.55" y="5.55" width="1.9" height="1.9"/><rect x="45.55" y="5.55" width="1.9" height="1.9"/><rect x="46.55" y="5.55" width="1.9" height="1.9"/><rect x="47.55" y="5.55" width="1.9" height="1.9"/></g><g fill="#0c0c10"><rect x="-0.45" y="-0.45" width="1.9" height="1.9"/><rect x="0.55" y="-0.45" width="1.9" height="1.9"/><rect x="1.55" y="-0.45" width="1.9" height="1.9"/><rect x="2.55" y="-0.45" width="1.9" height="1.9"/><rect x="3.55" y="-0.45" width="1.9" height="1.9"/><rect x="-0.45" y="0.55" width="1.9" height="1.9"/><rect x="0.55" y="0.55" width="1.9" height="1.9"/><rect x="-0.45" y="1.55" width="1.9" height="1.9"/><rect x="0.55" y="1.55" width="1.9" height="1.9"/><rect x="-0.45" y="2.55" width="1.9" height="1.9"/><rect x="0.55" y="2.55" width="1.9" height="1.9"/><rect x="1.55" y="2.55" width="1.9" height="1.9"/><rect x="2.55" y="2.55" width="1.9" height="1.9"/><rect x="-0.45" y="3.55" width="1.9" height="1.9"/><rect x="0.55" y="3.55" width="1.9" height="1.9"/><rect x="-0.45" y="4.55" width="1.9" height="1.9"/><rect x="0.55" y="4.55" width="1.9" height="1.9"/><rect x="-0.45" y="5.55" width="1.9" height="1.9"/><rect x="0.55" y="5.55" width="1.9" height="1.9"/><rect x="5.55" y="-0.45" width="1.9" height="1.9"/><rect x="6.55" y="-0.45" width="1.9" height="1.9"/><rect x="7.55" y="-0.45" width="1.9" height="1.9"/><rect x="8.55" y="-0.45" width="1.9" height="1.9"/><rect x="5.55" y="0.55" width="1.9" height="1.9"/><rect x="6.55" y="0.55" width="1.9" height="1.9"/><rect x="8.55" y="0.55" width="1.9" height="1.9"/><rect x="9.55" y="0.55" width="1.9" height="1.9"/><rect x="5.55" y="1.55" width="1.9" height="1.9"/><rect x="6.55" y="1.55" width="1.9" height="1.9"/><rect x="8.55" y="1.55" width="1.9" height="1.9"/><rect x="9.55" y="1.55" width="1.9" height="1.9"/><rect x="5.55" y="2.55" width="1.9" height="1.9"/><rect x="6.55" y="2.55" width="1.9" height="1.9"/><rect x="7.55" y="2.55" width="1.9" height="1.9"/><rect x="8.55" y="2.55" width="1.9" height="1.9"/><rect x="5.55" y="3.55" width="1.9" height="1.9"/><rect x="6.55" y="3.55" width="1.9" height="1.9"/><rect x="7.55" y="3.55" width="1.9" height="1.9"/><rect x="5.55" y="4.55" width="1.9" height="1.9"/><rect x="6.55" y="4.55" width="1.9" height="1.9"/><rect x="8.55" y="4.55" width="1.9" height="1.9"/><rect x="5.55" y="5.55" width="1.9" height="1.9"/><rect x="6.55" y="5.55" width="1.9" height="1.9"/><rect x="8.55" y="5.55" width="1.9" height="1.9"/><rect x="9.55" y="5.55" width="1.9" height="1.9"/><rect x="12.55" y="-0.45" width="1.9" height="1.9"/><rect x="13.55" y="-0.45" width="1.9" height="1.9"/><rect x="14.55" y="-0.45" width="1.9" height="1.9"/><rect x="11.55" y="0.55" width="1.9" height="1.9"/><rect x="12.55" y="0.55" width="1.9" height="1.9"/><rect x="14.55" y="0.55" width="1.9" height="1.9"/><rect x="15.55" y="0.55" width="1.9" height="1.9"/><rect x="11.55" y="1.55" width="1.9" height="1.9"/><rect x="12.55" y="1.55" width="1.9" height="1.9"/><rect x="14.55" y="1.55" width="1.9" height="1.9"/><rect x="15.55" y="1.55" width="1.9" height="1.9"/><rect x="11.55" y="2.55" width="1.9" height="1.9"/><rect x="12.55" y="2.55" width="1.9" height="1.9"/><rect x="13.55" y="2.55" width="1.9" height="1.9"/><rect x="14.55" y="2.55" width="1.9" height="1.9"/><rect x="15.55" y="2.55" width="1.9" height="1.9"/><rect x="11.55" y="3.55" width="1.9" height="1.9"/><rect x="12.55" y="3.55" width="1.9" height="1.9"/><rect x="14.55" y="3.55" width="1.9" height="1.9"/><rect x="15.55" y="3.55" width="1.9" height="1.9"/><rect x="11.55" y="4.55" width="1.9" height="1.9"/><rect x="12.55" y="4.55" width="1.9" height="1.9"/><rect x="14.55" y="4.55" width="1.9" height="1.9"/><rect x="15.55" y="4.55" width="1.9" height="1.9"/><rect x="11.55" y="5.55" width="1.9" height="1.9"/><rect x="12.55" y="5.55" width="1.9" height="1.9"/><rect x="14.55" y="5.55" width="1.9" height="1.9"/><rect x="15.55" y="5.55" width="1.9" height="1.9"/><rect x="18.55" y="-0.45" width="1.9" height="1.9"/><rect x="19.55" y="-0.45" width="1.9" height="1.9"/><rect x="20.55" y="-0.45" width="1.9" height="1.9"/><rect x="21.55" y="-0.45" width="1.9" height="1.9"/><rect x="17.55" y="0.55" width="1.9" height="1.9"/><rect x="18.55" y="0.55" width="1.9" height="1.9"/><rect x="17.55" y="1.55" width="1.9" height="1.9"/><rect x="18.55" y="1.55" width="1.9" height="1.9"/><rect x="17.55" y="2.55" width="1.9" height="1.9"/><rect x="18.55" y="2.55" width="1.9" height="1.9"/><rect x="20.55" y="2.55" width="1.9" height="1.9"/><rect x="21.55" y="2.55" width="1.9" height="1.9"/><rect x="17.55" y="3.55" width="1.9" height="1.9"/><rect x="18.55" y="3.55" width="1.9" height="1.9"/><rect x="21.55" y="3.55" width="1.9" height="1.9"/><rect x="17.55" y="4.55" width="1.9" height="1.9"/><rect x="18.55" y="4.55" width="1.9" height="1.9"/><rect x="20.55" y="4.55" width="1.9" height="1.9"/><rect x="21.55" y="4.55" width="1.9" height="1.9"/><rect x="18.55" y="5.55" width="1.9" height="1.9"/><rect x="19.55" y="5.55" width="1.9" height="1.9"/><rect x="20.55" y="5.55" width="1.9" height="1.9"/><rect x="21.55" y="5.55" width="1.9" height="1.9"/><rect x="26.55" y="-0.45" width="1.9" height="1.9"/><rect x="27.55" y="-0.45" width="1.9" height="1.9"/><rect x="29.55" y="-0.45" width="1.9" height="1.9"/><rect x="30.55" y="-0.45" width="1.9" height="1.9"/><rect x="26.55" y="0.55" width="1.9" height="1.9"/><rect x="27.55" y="0.55" width="1.9" height="1.9"/><rect x="29.55" y="0.55" width="1.9" height="1.9"/><rect x="30.55" y="0.55" width="1.9" height="1.9"/><rect x="26.55" y="1.55" width="1.9" height="1.9"/><rect x="27.55" y="1.55" width="1.9" height="1.9"/><rect x="29.55" y="1.55" width="1.9" height="1.9"/><rect x="30.55" y="1.55" width="1.9" height="1.9"/><rect x="27.55" y="2.55" width="1.9" height="1.9"/><rect x="28.55" y="2.55" width="1.9" height="1.9"/><rect x="29.55" y="2.55" width="1.9" height="1.9"/><rect x="28.55" y="3.55" width="1.9" height="1.9"/><rect x="28.55" y="4.55" width="1.9" height="1.9"/><rect x="28.55" y="5.55" width="1.9" height="1.9"/><rect x="33.55" y="-0.45" width="1.9" height="1.9"/><rect x="34.55" y="-0.45" width="1.9" height="1.9"/><rect x="35.55" y="-0.45" width="1.9" height="1.9"/><rect x="32.55" y="0.55" width="1.9" height="1.9"/><rect x="33.55" y="0.55" width="1.9" height="1.9"/><rect x="35.55" y="0.55" width="1.9" height="1.9"/><rect x="36.55" y="0.55" width="1.9" height="1.9"/><rect x="32.55" y="1.55" width="1.9" height="1.9"/><rect x="33.55" y="1.55" width="1.9" height="1.9"/><rect x="35.55" y="1.55" width="1.9" height="1.9"/><rect x="36.55" y="1.55" width="1.9" height="1.9"/><rect x="32.55" y="2.55" width="1.9" height="1.9"/><rect x="33.55" y="2.55" width="1.9" height="1.9"/><rect x="34.55" y="2.55" width="1.9" height="1.9"/><rect x="35.55" y="2.55" width="1.9" height="1.9"/><rect x="36.55" y="2.55" width="1.9" height="1.9"/><rect x="32.55" y="3.55" width="1.9" height="1.9"/><rect x="33.55" y="3.55" width="1.9" height="1.9"/><rect x="35.55" y="3.55" width="1.9" height="1.9"/><rect x="36.55" y="3.55" width="1.9" height="1.9"/><rect x="32.55" y="4.55" width="1.9" height="1.9"/><rect x="33.55" y="4.55" width="1.9" height="1.9"/><rect x="35.55" y="4.55" width="1.9" height="1.9"/><rect x="36.55" y="4.55" width="1.9" height="1.9"/><rect x="32.55" y="5.55" width="1.9" height="1.9"/><rect x="33.55" y="5.55" width="1.9" height="1.9"/><rect x="35.55" y="5.55" width="1.9" height="1.9"/><rect x="36.55" y="5.55" width="1.9" height="1.9"/><rect x="38.55" y="-0.45" width="1.9" height="1.9"/><rect x="39.55" y="-0.45" width="1.9" height="1.9"/><rect x="40.55" y="-0.45" width="1.9" height="1.9"/><rect x="41.55" y="-0.45" width="1.9" height="1.9"/><rect x="38.55" y="0.55" width="1.9" height="1.9"/><rect x="39.55" y="0.55" width="1.9" height="1.9"/><rect x="41.55" y="0.55" width="1.9" height="1.9"/><rect x="42.55" y="0.55" width="1.9" height="1.9"/><rect x="38.55" y="1.55" width="1.9" height="1.9"/><rect x="39.55" y="1.55" width="1.9" height="1.9"/><rect x="41.55" y="1.55" width="1.9" height="1.9"/><rect x="42.55" y="1.55" width="1.9" height="1.9"/><rect x="38.55" y="2.55" width="1.9" height="1.9"/><rect x="39.55" y="2.55" width="1.9" height="1.9"/><rect x="40.55" y="2.55" width="1.9" height="1.9"/><rect x="41.55" y="2.55" width="1.9" height="1.9"/><rect x="38.55" y="3.55" width="1.9" height="1.9"/><rect x="39.55" y="3.55" width="1.9" height="1.9"/><rect x="40.55" y="3.55" width="1.9" height="1.9"/><rect x="38.55" y="4.55" width="1.9" height="1.9"/><rect x="39.55" y="4.55" width="1.9" height="1.9"/><rect x="41.55" y="4.55" width="1.9" height="1.9"/><rect x="38.55" y="5.55" width="1.9" height="1.9"/><rect x="39.55" y="5.55" width="1.9" height="1.9"/><rect x="41.55" y="5.55" width="1.9" height="1.9"/><rect x="42.55" y="5.55" width="1.9" height="1.9"/><rect x="44.55" y="-0.45" width="1.9" height="1.9"/><rect x="45.55" y="-0.45" width="1.9" height="1.9"/><rect x="46.55" y="-0.45" width="1.9" height="1.9"/><rect x="47.55" y="-0.45" width="1.9" height="1.9"/><rect x="44.55" y="0.55" width="1.9" height="1.9"/><rect x="45.55" y="0.55" width="1.9" height="1.9"/><rect x="47.55" y="0.55" width="1.9" height="1.9"/><rect x="48.55" y="0.55" width="1.9" height="1.9"/><rect x="44.55" y="1.55" width="1.9" height="1.9"/><rect x="45.55" y="1.55" width="1.9" height="1.9"/><rect x="48.55" y="1.55" width="1.9" height="1.9"/><rect x="44.55" y="2.55" width="1.9" height="1.9"/><rect x="45.55" y="2.55" width="1.9" height="1.9"/><rect x="48.55" y="2.55" width="1.9" height="1.9"/><rect x="44.55" y="3.55" width="1.9" height="1.9"/><rect x="45.55" y="3.55" width="1.9" height="1.9"/><rect x="48.55" y="3.55" width="1.9" height="1.9"/><rect x="44.55" y="4.55" width="1.9" height="1.9"/><rect x="45.55" y="4.55" width="1.9" height="1.9"/><rect x="47.55" y="4.55" width="1.9" height="1.9"/><rect x="48.55" y="4.55" width="1.9" height="1.9"/><rect x="44.55" y="5.55" width="1.9" height="1.9"/><rect x="45.55" y="5.55" width="1.9" height="1.9"/><rect x="46.55" y="5.55" width="1.9" height="1.9"/><rect x="47.55" y="5.55" width="1.9" height="1.9"/></g><rect x="0" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="1" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="2" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="3" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="4" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="0" y="1" width="1.03" height="1.03" fill="#fff"/><rect x="1" y="1" width="1.03" height="1.03" fill="#fff"/><rect x="0" y="2" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="1" y="2" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="0" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="1" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="2" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="3" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="0" y="4" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="1" y="4" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="0" y="5" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="1" y="5" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="0" y="6" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="1" y="6" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="6" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="7" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="8" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="9" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="6" y="1" width="1.03" height="1.03" fill="#fff"/><rect x="7" y="1" width="1.03" height="1.03" fill="#fff"/><rect x="9" y="1" width="1.03" height="1.03" fill="#fff"/><rect x="10" y="1" width="1.03" height="1.03" fill="#fff"/><rect x="6" y="2" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="7" y="2" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="9" y="2" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="10" y="2" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="6" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="7" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="8" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="9" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="6" y="4" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="7" y="4" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="8" y="4" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="6" y="5" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="7" y="5" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="9" y="5" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="6" y="6" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="7" y="6" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="9" y="6" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="10" y="6" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="13" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="14" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="15" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="12" y="1" width="1.03" height="1.03" fill="#fff"/><rect x="13" y="1" width="1.03" height="1.03" fill="#fff"/><rect x="15" y="1" width="1.03" height="1.03" fill="#fff"/><rect x="16" y="1" width="1.03" height="1.03" fill="#fff"/><rect x="12" y="2" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="13" y="2" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="15" y="2" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="16" y="2" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="12" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="13" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="14" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="15" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="16" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="12" y="4" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="13" y="4" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="15" y="4" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="16" y="4" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="12" y="5" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="13" y="5" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="15" y="5" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="16" y="5" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="12" y="6" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="13" y="6" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="15" y="6" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="16" y="6" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="19" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="20" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="21" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="22" y="0" width="1.03" height="1.03" fill="#fff"/><rect x="18" y="1" width="1.03" height="1.03" fill="#fff"/><rect x="19" y="1" width="1.03" height="1.03" fill="#fff"/><rect x="18" y="2" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="19" y="2" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="18" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="19" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="21" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="22" y="3" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="18" y="4" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="19" y="4" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="22" y="4" width="1.03" height="1.03" fill="#f4f2ee"/><rect x="18" y="5" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="19" y="5" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="21" y="5" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="22" y="5" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="19" y="6" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="20" y="6" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="21" y="6" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="22" y="6" width="1.03" height="1.03" fill="#a9a9ba"/><rect x="27" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="28" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="30" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="31" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="27" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="28" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="30" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="31" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="27" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="28" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="30" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="31" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="28" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="29" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="30" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="29" y="4" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="29" y="5" width="1.03" height="1.03" fill="#b8430a"/><rect x="29" y="6" width="1.03" height="1.03" fill="#b8430a"/><rect x="34" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="35" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="36" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="33" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="34" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="36" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="37" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="33" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="34" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="36" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="37" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="33" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="34" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="35" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="36" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="37" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="33" y="4" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="34" y="4" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="36" y="4" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="37" y="4" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="33" y="5" width="1.03" height="1.03" fill="#b8430a"/><rect x="34" y="5" width="1.03" height="1.03" fill="#b8430a"/><rect x="36" y="5" width="1.03" height="1.03" fill="#b8430a"/><rect x="37" y="5" width="1.03" height="1.03" fill="#b8430a"/><rect x="33" y="6" width="1.03" height="1.03" fill="#b8430a"/><rect x="34" y="6" width="1.03" height="1.03" fill="#b8430a"/><rect x="36" y="6" width="1.03" height="1.03" fill="#b8430a"/><rect x="37" y="6" width="1.03" height="1.03" fill="#b8430a"/><rect x="39" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="40" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="41" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="42" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="39" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="40" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="42" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="43" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="39" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="40" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="42" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="43" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="39" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="40" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="41" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="42" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="39" y="4" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="40" y="4" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="41" y="4" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="39" y="5" width="1.03" height="1.03" fill="#b8430a"/><rect x="40" y="5" width="1.03" height="1.03" fill="#b8430a"/><rect x="42" y="5" width="1.03" height="1.03" fill="#b8430a"/><rect x="39" y="6" width="1.03" height="1.03" fill="#b8430a"/><rect x="40" y="6" width="1.03" height="1.03" fill="#b8430a"/><rect x="42" y="6" width="1.03" height="1.03" fill="#b8430a"/><rect x="43" y="6" width="1.03" height="1.03" fill="#b8430a"/><rect x="45" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="46" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="47" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="48" y="0" width="1.03" height="1.03" fill="#ffc43d"/><rect x="45" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="46" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="48" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="49" y="1" width="1.03" height="1.03" fill="#ffc43d"/><rect x="45" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="46" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="49" y="2" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="45" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="46" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="49" y="3" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="45" y="4" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="46" y="4" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="49" y="4" width="1.03" height="1.03" fill="#ff6a1f"/><rect x="45" y="5" width="1.03" height="1.03" fill="#b8430a"/><rect x="46" y="5" width="1.03" height="1.03" fill="#b8430a"/><rect x="48" y="5" width="1.03" height="1.03" fill="#b8430a"/><rect x="49" y="5" width="1.03" height="1.03" fill="#b8430a"/><rect x="45" y="6" width="1.03" height="1.03" fill="#b8430a"/><rect x="46" y="6" width="1.03" height="1.03" fill="#b8430a"/><rect x="47" y="6" width="1.03" height="1.03" fill="#b8430a"/><rect x="48" y="6" width="1.03" height="1.03" fill="#b8430a"/></svg>
+        </h1><p class="splash">by p2</p></div>
+      </header>
+      <div class="home-deck">
+        <div class="pilot">
+          <figure class="crt" id="home-pilot">
+            <canvas id="home-avatar" width="240" height="180" aria-hidden="true"></canvas>
+            <figcaption id="home-name"></figcaption>
+          </figure>
+          <button type="button" id="edit-profile" class="slab" disabled>Avatar</button>
+        </div>
+        <div class="panel">
+          <div class="strip" role="group" aria-label="Next match">
+            <button type="button" id="map-prev" class="step" aria-label="Previous arena"><svg><use href="#i-left"/></svg></button>
+            <output id="home-map"></output>
+            <button type="button" id="map-next" class="step" aria-label="Next arena"><svg><use href="#i-right"/></svg></button>
+            <button type="button" id="home-mode" class="mode" aria-label="Change mode">Deathmatch</button>
+          </div>
+          <div class="deck">
+            <div class="deck-side">
+              <button type="button" id="open-rooms" class="slot" disabled><b>Create or join</b><span>bring your so-called friends</span></button>
+            </div>
+            <button type="button" id="offline" class="battle" disabled><i aria-hidden="true"></i><b class="sr-only">Battle</b>
+              <svg viewBox="-.6 -.6 32.2 8" shape-rendering="crispEdges" aria-hidden="true"><g fill="#0c0c10" transform="translate(0 .8)"><rect x="-0.4" y="-0.4" width="1.8" height="1.8"/><rect x="0.6" y="-0.4" width="1.8" height="1.8"/><rect x="1.6" y="-0.4" width="1.8" height="1.8"/><rect x="-0.4" y="0.6" width="1.8" height="1.8"/><rect x="2.6" y="0.6" width="1.8" height="1.8"/><rect x="-0.4" y="1.6" width="1.8" height="1.8"/><rect x="0.6" y="1.6" width="1.8" height="1.8"/><rect x="1.6" y="1.6" width="1.8" height="1.8"/><rect x="-0.4" y="2.6" width="1.8" height="1.8"/><rect x="2.6" y="2.6" width="1.8" height="1.8"/><rect x="-0.4" y="3.6" width="1.8" height="1.8"/><rect x="2.6" y="3.6" width="1.8" height="1.8"/><rect x="-0.4" y="4.6" width="1.8" height="1.8"/><rect x="0.6" y="4.6" width="1.8" height="1.8"/><rect x="1.6" y="4.6" width="1.8" height="1.8"/><rect x="5.6" y="-0.4" width="1.8" height="1.8"/><rect x="6.6" y="-0.4" width="1.8" height="1.8"/><rect x="4.6" y="0.6" width="1.8" height="1.8"/><rect x="7.6" y="0.6" width="1.8" height="1.8"/><rect x="4.6" y="1.6" width="1.8" height="1.8"/><rect x="7.6" y="1.6" width="1.8" height="1.8"/><rect x="4.6" y="2.6" width="1.8" height="1.8"/><rect x="5.6" y="2.6" width="1.8" height="1.8"/><rect x="6.6" y="2.6" width="1.8" height="1.8"/><rect x="7.6" y="2.6" width="1.8" height="1.8"/><rect x="4.6" y="3.6" width="1.8" height="1.8"/><rect x="7.6" y="3.6" width="1.8" height="1.8"/><rect x="4.6" y="4.6" width="1.8" height="1.8"/><rect x="7.6" y="4.6" width="1.8" height="1.8"/><rect x="9.6" y="-0.4" width="1.8" height="1.8"/><rect x="10.6" y="-0.4" width="1.8" height="1.8"/><rect x="11.6" y="-0.4" width="1.8" height="1.8"/><rect x="12.6" y="-0.4" width="1.8" height="1.8"/><rect x="13.6" y="-0.4" width="1.8" height="1.8"/><rect x="11.6" y="0.6" width="1.8" height="1.8"/><rect x="11.6" y="1.6" width="1.8" height="1.8"/><rect x="11.6" y="2.6" width="1.8" height="1.8"/><rect x="11.6" y="3.6" width="1.8" height="1.8"/><rect x="11.6" y="4.6" width="1.8" height="1.8"/><rect x="15.6" y="-0.4" width="1.8" height="1.8"/><rect x="16.6" y="-0.4" width="1.8" height="1.8"/><rect x="17.6" y="-0.4" width="1.8" height="1.8"/><rect x="18.6" y="-0.4" width="1.8" height="1.8"/><rect x="19.6" y="-0.4" width="1.8" height="1.8"/><rect x="17.6" y="0.6" width="1.8" height="1.8"/><rect x="17.6" y="1.6" width="1.8" height="1.8"/><rect x="17.6" y="2.6" width="1.8" height="1.8"/><rect x="17.6" y="3.6" width="1.8" height="1.8"/><rect x="17.6" y="4.6" width="1.8" height="1.8"/><rect x="21.6" y="-0.4" width="1.8" height="1.8"/><rect x="21.6" y="0.6" width="1.8" height="1.8"/><rect x="21.6" y="1.6" width="1.8" height="1.8"/><rect x="21.6" y="2.6" width="1.8" height="1.8"/><rect x="21.6" y="3.6" width="1.8" height="1.8"/><rect x="21.6" y="4.6" width="1.8" height="1.8"/><rect x="22.6" y="4.6" width="1.8" height="1.8"/><rect x="23.6" y="4.6" width="1.8" height="1.8"/><rect x="24.6" y="4.6" width="1.8" height="1.8"/><rect x="26.6" y="-0.4" width="1.8" height="1.8"/><rect x="27.6" y="-0.4" width="1.8" height="1.8"/><rect x="28.6" y="-0.4" width="1.8" height="1.8"/><rect x="29.6" y="-0.4" width="1.8" height="1.8"/><rect x="26.6" y="0.6" width="1.8" height="1.8"/><rect x="26.6" y="1.6" width="1.8" height="1.8"/><rect x="27.6" y="1.6" width="1.8" height="1.8"/><rect x="28.6" y="1.6" width="1.8" height="1.8"/><rect x="26.6" y="2.6" width="1.8" height="1.8"/><rect x="26.6" y="3.6" width="1.8" height="1.8"/><rect x="26.6" y="4.6" width="1.8" height="1.8"/><rect x="27.6" y="4.6" width="1.8" height="1.8"/><rect x="28.6" y="4.6" width="1.8" height="1.8"/><rect x="29.6" y="4.6" width="1.8" height="1.8"/></g><g fill="#0c0c10"><rect x="-0.4" y="-0.4" width="1.8" height="1.8"/><rect x="0.6" y="-0.4" width="1.8" height="1.8"/><rect x="1.6" y="-0.4" width="1.8" height="1.8"/><rect x="-0.4" y="0.6" width="1.8" height="1.8"/><rect x="2.6" y="0.6" width="1.8" height="1.8"/><rect x="-0.4" y="1.6" width="1.8" height="1.8"/><rect x="0.6" y="1.6" width="1.8" height="1.8"/><rect x="1.6" y="1.6" width="1.8" height="1.8"/><rect x="-0.4" y="2.6" width="1.8" height="1.8"/><rect x="2.6" y="2.6" width="1.8" height="1.8"/><rect x="-0.4" y="3.6" width="1.8" height="1.8"/><rect x="2.6" y="3.6" width="1.8" height="1.8"/><rect x="-0.4" y="4.6" width="1.8" height="1.8"/><rect x="0.6" y="4.6" width="1.8" height="1.8"/><rect x="1.6" y="4.6" width="1.8" height="1.8"/><rect x="5.6" y="-0.4" width="1.8" height="1.8"/><rect x="6.6" y="-0.4" width="1.8" height="1.8"/><rect x="4.6" y="0.6" width="1.8" height="1.8"/><rect x="7.6" y="0.6" width="1.8" height="1.8"/><rect x="4.6" y="1.6" width="1.8" height="1.8"/><rect x="7.6" y="1.6" width="1.8" height="1.8"/><rect x="4.6" y="2.6" width="1.8" height="1.8"/><rect x="5.6" y="2.6" width="1.8" height="1.8"/><rect x="6.6" y="2.6" width="1.8" height="1.8"/><rect x="7.6" y="2.6" width="1.8" height="1.8"/><rect x="4.6" y="3.6" width="1.8" height="1.8"/><rect x="7.6" y="3.6" width="1.8" height="1.8"/><rect x="4.6" y="4.6" width="1.8" height="1.8"/><rect x="7.6" y="4.6" width="1.8" height="1.8"/><rect x="9.6" y="-0.4" width="1.8" height="1.8"/><rect x="10.6" y="-0.4" width="1.8" height="1.8"/><rect x="11.6" y="-0.4" width="1.8" height="1.8"/><rect x="12.6" y="-0.4" width="1.8" height="1.8"/><rect x="13.6" y="-0.4" width="1.8" height="1.8"/><rect x="11.6" y="0.6" width="1.8" height="1.8"/><rect x="11.6" y="1.6" width="1.8" height="1.8"/><rect x="11.6" y="2.6" width="1.8" height="1.8"/><rect x="11.6" y="3.6" width="1.8" height="1.8"/><rect x="11.6" y="4.6" width="1.8" height="1.8"/><rect x="15.6" y="-0.4" width="1.8" height="1.8"/><rect x="16.6" y="-0.4" width="1.8" height="1.8"/><rect x="17.6" y="-0.4" width="1.8" height="1.8"/><rect x="18.6" y="-0.4" width="1.8" height="1.8"/><rect x="19.6" y="-0.4" width="1.8" height="1.8"/><rect x="17.6" y="0.6" width="1.8" height="1.8"/><rect x="17.6" y="1.6" width="1.8" height="1.8"/><rect x="17.6" y="2.6" width="1.8" height="1.8"/><rect x="17.6" y="3.6" width="1.8" height="1.8"/><rect x="17.6" y="4.6" width="1.8" height="1.8"/><rect x="21.6" y="-0.4" width="1.8" height="1.8"/><rect x="21.6" y="0.6" width="1.8" height="1.8"/><rect x="21.6" y="1.6" width="1.8" height="1.8"/><rect x="21.6" y="2.6" width="1.8" height="1.8"/><rect x="21.6" y="3.6" width="1.8" height="1.8"/><rect x="21.6" y="4.6" width="1.8" height="1.8"/><rect x="22.6" y="4.6" width="1.8" height="1.8"/><rect x="23.6" y="4.6" width="1.8" height="1.8"/><rect x="24.6" y="4.6" width="1.8" height="1.8"/><rect x="26.6" y="-0.4" width="1.8" height="1.8"/><rect x="27.6" y="-0.4" width="1.8" height="1.8"/><rect x="28.6" y="-0.4" width="1.8" height="1.8"/><rect x="29.6" y="-0.4" width="1.8" height="1.8"/><rect x="26.6" y="0.6" width="1.8" height="1.8"/><rect x="26.6" y="1.6" width="1.8" height="1.8"/><rect x="27.6" y="1.6" width="1.8" height="1.8"/><rect x="28.6" y="1.6" width="1.8" height="1.8"/><rect x="26.6" y="2.6" width="1.8" height="1.8"/><rect x="26.6" y="3.6" width="1.8" height="1.8"/><rect x="26.6" y="4.6" width="1.8" height="1.8"/><rect x="27.6" y="4.6" width="1.8" height="1.8"/><rect x="28.6" y="4.6" width="1.8" height="1.8"/><rect x="29.6" y="4.6" width="1.8" height="1.8"/></g><rect x="0" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="1" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="2" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="0" y="1" width="1.02" height="1.02" fill="#ffffff"/><rect x="3" y="1" width="1.02" height="1.02" fill="#ffffff"/><rect x="0" y="2" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="1" y="2" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="2" y="2" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="0" y="3" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="3" y="3" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="0" y="4" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="3" y="4" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="0" y="5" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="1" y="5" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="2" y="5" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="6" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="7" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="5" y="1" width="1.02" height="1.02" fill="#ffffff"/><rect x="8" y="1" width="1.02" height="1.02" fill="#ffffff"/><rect x="5" y="2" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="8" y="2" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="5" y="3" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="6" y="3" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="7" y="3" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="8" y="3" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="5" y="4" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="8" y="4" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="5" y="5" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="8" y="5" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="10" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="11" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="12" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="13" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="14" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="12" y="1" width="1.02" height="1.02" fill="#ffffff"/><rect x="12" y="2" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="12" y="3" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="12" y="4" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="12" y="5" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="16" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="17" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="18" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="19" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="20" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="18" y="1" width="1.02" height="1.02" fill="#ffffff"/><rect x="18" y="2" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="18" y="3" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="18" y="4" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="18" y="5" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="22" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="22" y="1" width="1.02" height="1.02" fill="#ffffff"/><rect x="22" y="2" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="22" y="3" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="22" y="4" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="22" y="5" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="23" y="5" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="24" y="5" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="25" y="5" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="27" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="28" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="29" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="30" y="0" width="1.02" height="1.02" fill="#ffffff"/><rect x="27" y="1" width="1.02" height="1.02" fill="#ffffff"/><rect x="27" y="2" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="28" y="2" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="29" y="2" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="27" y="3" width="1.02" height="1.02" fill="#f4f2ee"/><rect x="27" y="4" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="27" y="5" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="28" y="5" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="29" y="5" width="1.02" height="1.02" fill="#bdbdcb"/><rect x="30" y="5" width="1.02" height="1.02" fill="#bdbdcb"/></svg>
+              <span>▶ bully some bots</span></button>
+          </div>
+        </div>
+      </div>
+      <footer class="home-foot">
+        <span class="version">v1.1</span>
+        <p id="home-status" class="status" role="status">Inflating the jetpacks…</p>
+        <div class="row">
+          <button type="button" id="sound-toggle" class="link">Sound: on</button>
+          <button type="button" id="open-guide" class="link">Guide</button>
+          <button type="button" id="open-credits" class="link">Credits</button>
+          <button type="button" id="open-howto" class="link" popovertarget="howto">How to play</button>
+        </div>
+      </footer>
+      <noscript>Enable JavaScript to play Frag Yard.</noscript>
+      <div id="howto" class="card howto" popover>
+        <h2>How to play</h2>
+        <dl class="keys">
+          <div><dt>Move</dt><dd>A D or ← →</dd></div>
+          <div><dt>Jump, jetpack</dt><dd>W, Space or ↑</dd></div>
+          <div><dt>Drop down</dt><dd>S or ↓</dd></div>
+          <div><dt>Aim, fire</dt><dd>Mouse, left button</dd></div>
+          <div><dt>Grenade</dt><dd>G or right button</dd></div>
+          <div><dt>Blade</dt><dd>F or middle button</dd></div>
+          <div><dt>Reload</dt><dd>R</dd></div>
+          <div><dt>Swap gun</dt><dd>Q or mouse wheel</dd></div>
+          <div><dt>Take a gun</dt><dd>E, when both hands are full</dd></div>
+          <div><dt>Scores, chat</dt><dd>Tab, Enter</dd></div>
+        </dl>
+        <dl class="thumbs">
+          <div><dt>Left thumb</dt><dd>Move. Push up to jump and jet, down to drop.</dd></div>
+          <div><dt>Right thumb</dt><dd>Push a little to aim, push far to fire.</dd></div>
+          <div><dt>Buttons</dt><dd>Tap the gun display to swap. Use the other buttons to reload, swing the blade or throw a grenade.</dd></div>
+        </dl>
+        <p>You have two hands, so two guns. Walking over a gun you already carry refills its ammo. A new gun fills an empty hand. Stand over a new gun with both hands full and press E or tap Take to trade the gun in hand. The edges are open, and the void does not do refunds.</p>
+        <button type="button" class="slab" popovertarget="howto" popovertargetaction="hide">Close</button>
+      </div>
+    </section>
+
+    <section id="profile" class="cab" hidden aria-labelledby="profile-title">
+      <header class="marquee">
+        <button type="button" id="profile-back" class="round" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+        <h1 id="profile-title">Your pilot, poor thing</h1>
+        <p id="progress"></p>
+      </header>
+      <form id="profile-form" class="wardrobe-deck">
+        <div class="avatar">
+          <div id="preview-frame" class="crt"></div>
+          <label class="name-field">Pilot name <input id="pilot-name" name="pilot-name" required autocomplete="off" spellcheck="false"></label>
+          <div class="row">
+            <button type="button" id="random-look" class="slab">Shuffle</button>
+            <button class="go">Save pilot</button>
+          </div>
+        </div>
+        <div class="wardrobe">
+          <div id="cosmetic-tabs" role="group" aria-label="Item type"></div>
+          <p id="item-note" role="status"></p>
+          <div class="shelf">
+            <div id="cosmetic-grid"></div>
+            <ul id="achievements" class="card" hidden></ul>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section id="rooms" class="cab" hidden aria-labelledby="rooms-title">
+      <header class="marquee">
+        <button type="button" id="rooms-back" class="round" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+        <h1 id="rooms-title">Create or join</h1>
+        <p id="rooms-pick"></p>
+      </header>
+      <div class="rooms-deck">
+        <div class="card">
+          <h2>Crash a friend's room</h2>
+          <form id="join-room">
+            <label for="room-code">The four letters they yelled at you</label>
+            <div class="code-entry">
+              <input id="room-code" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" spellcheck="false">
+              <button class="go">Join</button>
+            </div>
+          </form>
+          <hr>
+          <h2>Be the host</h2>
+          <label class="check"><input type="checkbox" id="room-public"> Let strangers in too</label>
+          <button type="button" id="create-room" class="slab">Create room</button>
+        </div>
+        <div class="screen open-rooms">
+          <div class="row between">
+            <h2>Open rooms</h2>
+            <button type="button" id="rooms-refresh" class="slab">Refresh</button>
+          </div>
+          <ul id="room-list"></ul>
+        </div>
+      </div>
+      <p id="rooms-status" class="status" role="status"></p>
+    </section>
+
+    <section id="guide" class="cab" hidden aria-labelledby="guide-title">
+      <header class="marquee guide-marquee">
+        <button type="button" id="guide-back" class="round" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h1 id="guide-title">Field guide</h1>
+        <div id="guide-tabs" role="group" aria-label="Guide section"></div>
+      </header>
+      <div class="guide-deck">
+        <nav class="guide-index" aria-labelledby="guide-index-title">
+          <h2 id="guide-index-title">Contents</h2>
+          <ul id="guide-list"></ul>
+        </nav>
+        <article id="guide-detail" tabindex="0" aria-labelledby="guide-entry-title">
+          <header class="guide-plate">
+            <div>
+              <h2 id="guide-entry-title"></h2>
+              <p id="guide-entry-joke"></p>
+            </div>
+            <div id="guide-art" aria-hidden="true"></div>
+          </header>
+          <dl id="guide-facts" class="guide-facts"></dl>
+          <footer class="guide-pager">
+            <button type="button" id="guide-prev" class="slab" aria-label="Previous entry"><svg aria-hidden="true"><use href="#i-left"/></svg>Previous</button>
+            <button type="button" id="guide-next" class="slab" aria-label="Next entry">Next<svg aria-hidden="true"><use href="#i-right"/></svg></button>
+          </footer>
+        </article>
+      </div>
+      <p id="guide-selection" class="sr-only" role="status"></p>
+    </section>
+
+    <section id="credits" class="cab" hidden aria-labelledby="credits-title">
+      <header class="marquee">
+        <button type="button" id="credits-back" class="round" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+        <h1 id="credits-title">Credits</h1>
+      </header>
+      <div class="credits-deck">
+        <div class="card maker">
+          <h2>Preetam Hegde</h2>
+          <p>Goes by ptwo. Made Frag Yard, blames the jetpack.</p>
+          <a class="go" href="https://preheegde.in" target="_blank" rel="noopener noreferrer">preheegde.in</a>
+          <hr>
+          <p>Built with <b>Claude</b> by Anthropic and <b>Codex</b> by OpenAI. They got separate folders, like siblings sharing a bedroom.</p>
+        </div>
+        <div class="screen thanks">
+          <h2>We borrowed nicely</h2>
+          <dl>
+            <div><dt>The good-looking pixels</dt><dd>Art derived from the Sideview Sci-Fi collection by <a href="https://ansimuz.itch.io" target="_blank" rel="noopener noreferrer">Luis Zuno (ansimuz)</a>, public domain. It covers the pilot, arenas and explosions, and spares you our drawings.</dd></div>
+            <div><dt>Sparks and other bad decisions</dt><dd><a href="https://github.com/patch-gg/pixelfx" target="_blank" rel="noopener noreferrer">pixelfx</a> by Patch and Hugo Duprez, with parts adapted from Hollow Crown by rehan-remade. <a href="/assets/fx/LICENSE-pixelfx.txt" target="_blank">MIT License</a> and <a href="/assets/fx/NOTICE-pixelfx.md" target="_blank">notices</a>.</dd></div>
+            <div><dt>Letters</dt><dd>Racing Sans One and Barlow Condensed, SIL Open Font License. Comic Sans did not return our calls.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="lobby" class="cab" hidden aria-labelledby="lobby-title">
+      <header class="marquee">
+        <button type="button" id="lobby-back" class="round" aria-label="Leave lobby"><svg><use href="#i-back"/></svg></button>
+        <h1 id="lobby-title">Get ready</h1>
+        <p id="lobby-status" role="status">Bots only. Your mistakes stay between us.</p>
+        <div id="room-plate" hidden>
+          <span>Room <b id="room-show"></b></span>
+          <button type="button" id="copy-link" class="slab">Copy link</button>
+        </div>
+      </header>
+      <div class="lobby-deck">
+        <div class="arena-pick">
+          <div class="crt"><img id="map-preview" alt=""></div>
+          <div class="lobby-settings">
+            <label>Map <select id="match-map"></select></label>
+            <label>Mode <select id="match-mode"><option value="dm">Deathmatch</option><option value="tdm">Team deathmatch</option></select></label>
+            <label id="bots-field">Bots <select id="bot-count"></select></label>
+          </div>
+        </div>
+        <div class="players">
+          <h2 class="sr-only">Players</h2>
+          <ol id="roster"></ol>
+          <div id="lobby-chat"></div>
+          <div class="lobby-actions">
+            <button type="button" id="ready" class="slab lamp">Ready</button>
+            <button type="button" id="start-btn" class="go big-go">Start match</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" hidden aria-label="Arena">
+      <header class="arena-header">
+        <span id="arena-name"></span>
+        <div class="row">
+          <button type="button" id="chat-button" class="round" aria-label="Chat"><svg><use href="#i-chat"/></svg></button>
+          <button type="button" id="score-button" class="round" aria-label="Scores" aria-pressed="false"><svg><use href="#i-scores"/></svg></button>
+          <button type="button" id="pause-button" class="round" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+        </div>
+      </header>
+      <div class="arena-scroll">
+        <div id="arena">
+          <canvas id="view" width="640" height="360" aria-label="Game view"></canvas>
+          <div id="hud">
+            <p id="take" hidden></p>
+            <div class="vitals">
+              <label class="lamp-bar hp"><span>HP</span><meter id="health-meter" min="0"></meter><output id="health"></output></label>
+              <label class="lamp-bar fuel"><span>Fuel</span><meter id="fuel-meter" min="0"></meter><output id="fuel"></output></label>
+              <div id="power" hidden></div>
+            </div>
+            <div class="tally">
+              <div id="match-clock"></div>
+              <div id="match-score"></div>
+            </div>
+            <div id="kill-feed"></div>
+            <div id="game-warning" hidden></div>
+            <div id="ammo"><span id="ammo-gun"></span><b id="ammo-count"></b><span id="ammo-extra"></span></div>
+          </div>
+          <div id="match-message" class="overlay" hidden>
+            <div class="screen dialog"><h2 id="phase-title"></h2><p id="phase-detail"></p><div id="end-scores"></div></div>
+          </div>
+          <div id="scoreboard" class="overlay" hidden><div class="screen dialog"><h2>Scores</h2><div id="live-scores"></div></div></div>
+          <div id="game-chat" class="screen" hidden></div>
+          <div id="pause" class="overlay" hidden>
+            <div class="card dialog" role="dialog" aria-labelledby="pause-title">
+              <h2 id="pause-title">Paused</h2>
+              <label>Sound volume <input id="volume" type="range" min="0" max="100"></label>
+              <label>Music volume <input id="music-volume" type="range" min="0" max="100"></label>
+              <label class="check"><input id="mute" type="checkbox"> Mute everything, even the jokes</label>
+              <button id="fullscreen" type="button" class="slab" hidden>Full screen</button>
+              <div class="row between"><button type="button" id="leave" class="slab">Leave match</button><button type="button" id="resume" class="go">Resume</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="touch" hidden>
+        <div id="stick-move" class="stick" aria-hidden="true"><span class="ring"><span class="knob"></span></span></div>
+        <div id="stick-aim" class="stick" aria-hidden="true"><span class="ring"><span class="knob"></span></span></div>
+        <button type="button" class="pad weapons" data-action="swap" aria-label="Switch gun">
+          <canvas id="gun-held" width="40" height="20"></canvas><span id="gun-ammo"></span><canvas id="gun-other" width="40" height="20"></canvas>
+        </button>
+        <button type="button" class="pad take" data-action="take" aria-label="Take gun" hidden>
+          <span>Take</span><canvas id="gun-offer" width="40" height="20"></canvas>
+        </button>
+        <button type="button" class="pad reload" data-action="reload" aria-label="Reload">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8a8 8 0 1 0 1 6"/><path d="M19 3v5h-5"/></svg>
+        </button>
+        <button type="button" class="pad melee" data-action="melee" aria-label="Blade">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 9 15M20 4h-5M20 4v5M5 13l6 6M7 17l-3 3"/></svg>
+        </button>
+        <button type="button" class="pad grenade" data-action="grenade" aria-label="Throw grenade">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="14" r="6"/><path d="M9 8V5h5v3M14 5l4 2v4"/></svg>
+          <output id="grenade-count"></output>
+        </button>
+      </div>
+      <p id="rotate">Turn your phone sideways. The pilot insists.</p>
+    </section>
+
+    <div id="net" class="overlay" hidden>
+      <div class="card dialog" role="alertdialog" aria-labelledby="net-title" aria-describedby="net-text">
+        <h2 id="net-title">Connection lost</h2>
+        <p id="net-text"></p>
+        <div class="row between"><button type="button" id="net-leave" class="slab">Leave match</button><button type="button" id="net-retry" class="go">Reconnect</button></div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

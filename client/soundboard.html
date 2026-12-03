@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frag Yard soundboard</title>
+  <style>
+    body { margin: 0; padding: 20px 16px 40px; background: #25252e; color: #f4f2ee; font: 600 17px/1.35 system-ui, sans-serif; }
+    h1 { color: #ffc43d; margin: 0 0 4px; }
+    #board { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-top: 18px; }
+    button { display: grid; gap: 2px; padding: 12px; border: 3px solid #0c0c10; border-radius: 10px; background: #ff6a1f; color: #0c0c10; font: inherit; cursor: pointer; text-align: left; }
+    button small { font-weight: 500; }
+    button:active { transform: translateY(3px); }
+    a { color: #ffc43d; }
+  </style>
+  <script type="module" src="./src/soundboard.ts"></script>
+</head>
+<body>
+  <h1>Soundboard</h1>
+  <p>Press a button to hear it. Some have more than one take, so press twice. <a href="/">Back to the game</a></p>
+  <div id="board"></div>
+</body>
+</html>

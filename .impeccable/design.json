@@ -1,0 +1,191 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-03T15:32:42+05:30",
+ "title": "Design System: Frag Yard",
+ "extensions": {
+  "colorMeta": {
+   "machine-charcoal": {
+    "role": "primary",
+    "displayName": "Machine Charcoal",
+    "canonical": "#25252e",
+    "tonalRamp": [
+     "#09090c",
+     "#111115",
+     "#18181e",
+     "#1f1f27",
+     "#25252e",
+     "#5c5c62",
+     "#9d9da1",
+     "#dedee0"
+    ]
+   },
+   "act-orange": {
+    "role": "secondary",
+    "displayName": "Act Orange",
+    "canonical": "#ff6a1f",
+    "tonalRamp": [
+     "#401a08",
+     "#73300e",
+     "#a64514",
+     "#d95a1a",
+     "#ff6a1f",
+     "#ff8f57",
+     "#ffbc9a",
+     "#ffe9dd"
+    ]
+   },
+   "lamp-amber": {
+    "role": "tertiary",
+    "displayName": "Lamp Amber",
+    "canonical": "#ffc43d",
+    "tonalRamp": [
+     "#40310f",
+     "#73581b",
+     "#a67f28",
+     "#d9a734",
+     "#ffc43d",
+     "#ffd36e",
+     "#ffe4a8",
+     "#fff6e2"
+    ]
+   },
+   "card-white": {
+    "role": "neutral",
+    "displayName": "Card White",
+    "canonical": "#f4f2ee",
+    "tonalRamp": [
+     "#3d3c3c",
+     "#6e6d6b",
+     "#9f9d9b",
+     "#cfceca",
+     "#f4f2ee",
+     "#f7f5f2",
+     "#faf9f7",
+     "#fdfdfc"
+    ]
+   },
+   "bezel-black": {
+    "role": "neutral",
+    "displayName": "Bezel Black",
+    "canonical": "#0c0c10",
+    "tonalRamp": [
+     "#030304",
+     "#050507",
+     "#08080a",
+     "#0a0a0e",
+     "#0c0c10",
+     "#49494c",
+     "#929293",
+     "#dbdbdb"
+    ]
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Marquee",
+    "purpose": "Wordmark, titles, big buttons."
+   },
+   "body": {
+    "displayName": "Panel",
+    "purpose": "Everything read."
+   }
+  },
+  "shadows": [
+   {
+    "name": "on-cabinet",
+    "value": "0 14px 28px -12px rgb(5 4 14 / .8)",
+    "purpose": "Cards and screens resting on the machine."
+   },
+   {
+    "name": "button-wall",
+    "value": "inset 0 -7px 6px -2px #9a3303, 0 5px 8px -3px rgb(5 4 14 / .7)",
+    "purpose": "Side wall of a orange button."
+   }
+  ],
+  "motion": [
+   {
+    "name": "ease-press",
+    "value": "cubic-bezier(.16, 1, .3, 1)",
+    "purpose": "Presses and the marquee power-on."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "short-landscape",
+    "value": "max-height 520px"
+   },
+   {
+    "name": "upright-phone",
+    "value": "max-width 700px, portrait"
+   },
+   {
+    "name": "big",
+    "value": "min-width 900px and min-height 640px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Act button",
+   "kind": "button",
+   "refersTo": "button-act",
+   "description": "Start, Join, Save, Resume.",
+   "html": "<button class=\"ds-go\">Start match</button>",
+   "css": ".ds-go{font:400 20px \"Racing Sans One\",sans-serif;background:#ff6a1f;color:#0c0c10;border:3px solid #0c0c10;border-radius:8px;padding:4px 18px 10px;box-shadow:inset 0 -7px 6px -2px #9a3303,0 5px 8px -3px #05040eb3}.ds-go:hover{filter:brightness(1.14)}.ds-go:active{transform:translateY(3px)}.ds-go:focus-visible{outline:3px solid #f4f2ee;outline-offset:3px}"
+  },
+  {
+   "name": "Slab",
+   "kind": "button",
+   "refersTo": "button-slab",
+   "description": "Secondary action.",
+   "html": "<button class=\"ds-slab\">Avatar</button>",
+   "css": ".ds-slab{font-family:\"Barlow Condensed\",sans-serif;font-weight:800;font-size:16px;background:#0c0c10;color:#ffc43d;border:3px solid #0c0c10;border-radius:8px;padding:8px 18px}.ds-slab:hover{filter:brightness(1.14)}.ds-slab:active{transform:translateY(3px)}"
+  },
+  {
+   "name": "Battle button",
+   "kind": "button",
+   "refersTo": "button-act",
+   "description": "The one huge action on home.",
+   "html": "<button class=\"ds-arcade\">Battle</button>",
+   "css": ".ds-arcade{font:400 30px \"Racing Sans One\",sans-serif;width:136px;height:136px;border-radius:50%;border:9px solid #0c0c10;background:#ff6a1f;color:#f4f2ee;text-shadow:2px 2px 0 #0c0c10;box-shadow:inset 0 -16px 14px -5px #9a3303,inset 0 9px 14px #ffffff80}.ds-arcade:active{transform:translateY(5px)}"
+  },
+  {
+   "name": "Instruction card",
+   "kind": "card",
+   "refersTo": "card",
+   "description": "Printed card for forms and help.",
+   "html": "<div class=\"ds-card\">Join a friend</div>",
+   "css": ".ds-card{font-family:\"Barlow Condensed\",sans-serif;font-weight:800;background:#f4f2ee;color:#0c0c10;border:4px solid #0c0c10;border-radius:10px;padding:16px;box-shadow:0 14px 28px -12px #05040ecc}"
+  },
+  {
+   "name": "Item window",
+   "kind": "chip",
+   "refersTo": "button-lit",
+   "description": "Chosen cosmetic lights up.",
+   "html": "<button class=\"ds-item\">Orange</button>",
+   "css": ".ds-item{font-family:\"Barlow Condensed\",sans-serif;font-weight:800;width:96px;height:96px;background:linear-gradient(#fff3b0,#ffc43d);color:#0c0c10;border:3px solid #ffc43d;border-radius:8px;box-shadow:inset 0 3px 10px #fffc}"
+  }
+ ],
+ "narrative": {
+  "northStar": "The whole game is one arcade machine.",
+  "overview": "Menus are parts of a cabinet; in a match only thin lamps sit at the edges.",
+  "keyCharacteristics": [
+   "Loud menus, quiet fight",
+   "State shown in the material",
+   "Landscape phones first"
+  ],
+  "rules": [
+   {
+    "name": "Fixed Jobs",
+    "body": "Orange acts, amber lights up, charcoal is the machine.",
+    "section": "colors"
+   }
+  ],
+  "dos": [
+   "Do keep the middle of the arena clear."
+  ],
+  "donts": [
+   "Don't add a fourth loud accent to menus."
+  ]
+ }
+}
